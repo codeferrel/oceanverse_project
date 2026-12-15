@@ -1,0 +1,132 @@
+/* =====================================================================
+   OceanVerse - Presentation Layer (Prototype Milestone 3)
+   Menu Utama + Eksplorasi Laut (Zona Reef) + panel informasi ikan.
+   Tidak ada animasi CSS: satu-satunya animasi adalah ikan berenang (Three.js).
+   ===================================================================== */
+:root {
+  --bg-0: #021320;
+  --bg-1: #06243a;
+  --bg-2: #0b3552;
+  --panel: rgba(8, 40, 62, 0.88);
+  --panel-border: rgba(120, 210, 230, 0.22);
+  --text: #e8f6fb;
+  --text-muted: #9cc3d2;
+  --accent: #2fd4c4;
+  --accent-strong: #19b3a5;
+  --accent-ink: #022a2a;
+  --sand: #f3d9a4;
+  --focus: #ffd166;
+  --radius: 12px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  font-size: 15px;
+  color: var(--text);
+  background: var(--bg-0);
+  overflow: hidden;
+  user-select: none;
+}
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+h1, h2, h3 { margin: 0; font-weight: 650; }
+
+/* ---------------------------- Tombol ---------------------------- */
+.btn {
+  font: inherit;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  padding: 9px 16px;
+  cursor: pointer;
+}
+.btn:hover { background: rgba(255, 255, 255, 0.14); }
+.btn-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.btn-primary:hover { background: var(--accent-strong); }
+.btn-wide { width: 100%; padding: 13px 18px; font-size: 1.05em; }
+.btn-back { padding: 7px 14px; }
+.btn-close { padding: 3px 10px; }
+
+/* ---------------------------- Layar ---------------------------- */
+main { height: 100%; }
+.screen { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.screen[hidden] { display: none; }
+
+/* ---------------------------- Menu Utama ---------------------------- */
+#screen-home {
+  align-items: center; justify-content: center;
+  /* latar laut statis: air terang di atas, gelap di bawah, pasir di dasar */
+  background:
+    linear-gradient(180deg, #3fb8d8 0%, #0f6e98 55%, #063a58 86%, #e2c98f 86%, #d8c08a 100%);
+}
+.home-card {
+  width: min(460px, 90vw);
+  text-align: center;
+  padding: 36px 34px 26px;
+  background: rgba(2, 22, 36, .6);
+  border: 1px solid var(--panel-border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+.brand {
+  font-size: 3.1em;
+  background: linear-gradient(90deg, #bff7ff, var(--accent) 60%, var(--sand));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.tagline { margin: 4px 0 26px; color: var(--text-muted); font-size: 1.1em; }
+.home-actions { display: grid; gap: 12px; }
+.home-hint { margin: 18px 0 0; color: var(--text-muted); font-size: .85em; }
+
+/* ---------------------------- Eksplorasi Reef ---------------------------- */
+#screen-explorer {
+  background: radial-gradient(1200px 800px at 50% -10%, var(--bg-2), var(--bg-1) 45%, var(--bg-0));
+}
+.screen-header {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  padding: 14px 20px 8px;
+}
+.screen-header > :first-child { justify-self: start; }
+.screen-header > :last-child { justify-self: end; }
+.screen-header h2 { font-size: 1.25em; }
+.zone-badge {
+  padding: 4px 12px; border-radius: 999px; font-size: .9em;
+  background: rgba(47, 212, 196, .15); border: 1px solid var(--accent); color: var(--accent);
+}
+
+.explorer-layout {
+  flex: 1; min-height: 0;
+  display: flex; gap: 14px;
+  padding: 6px 20px 18px;
+}
+.viewport-wrap { flex: 1; min-width: 0; position: relative; display: flex; flex-direction: column; gap: 8px; }
+.viewport {
+  flex: 1; min-height: 0;
+  border-radius: var(--radius); overflow: hidden;
+  border: 1px solid var(--panel-border); box-shadow: var(--shadow);
+  background: linear-gradient(#2aa9c9, #0b4f6e);
+}
+.viewport canvas { display: block; width: 100%; height: 100%; }
+.viewport-hint { margin: 0; text-align: center; color: var(--text-muted); font-size: .9em; }
+.viewport-msg {
+  position: absolute; inset: 0 0 30px 0; display: grid; place-items: center; text-align: center;
+  padding: 30px; background: rgba(2, 20, 32, .85); border-radius: var(--radius);
+}
+.viewport-msg[hidden] { display: none; }   /* tanpa ini, lapisan pesan menutupi area 3D & menghalangi klik ikan */
+
+/* ---------------------------- Panel informasi ikan ---------------------------- */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+.info-panel { width: 300px; flex: none; align-self: flex-start; display: flex; flex-direction: column; gap: 8px; user-select: text; }
+.info-panel[hidden] { display: none; }
+.info-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+#info-name { font-size: 1.25em; color: var(--accent); }
+.info-latin { margin: 0; font-style: italic; color: var(--text-muted); font-size: .92em; }
+.info-desc { margin: 0; line-height: 1.55; }
