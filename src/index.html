@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OceanVerse - Marine Ecosystem Explorer</title>
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main id="main">
+    <!-- ============================ 01 MENU UTAMA ============================ -->
+    <section id="screen-home" class="screen active" aria-labelledby="home-title">
+      <div class="home-card">
+        <h1 id="home-title" class="brand">OceanVerse</h1>
+        <p class="tagline">Marine Ecosystem Explorer</p>
+        <div class="home-actions">
+          <button class="btn btn-primary btn-wide" data-go="explorer">
+            Eksplorasi Laut <span aria-hidden="true">›</span>
+          </button>
+          <button class="btn btn-wide" data-action="quit">Keluar</button>
+        </div>
+        <p class="home-hint">Prototype Milestone 3 · Zona Reef</p>
+      </div>
+    </section>
+
+    <!-- ===================== 02 EKSPLORASI LAUT: ZONA REEF ===================== -->
+    <section id="screen-explorer" class="screen" aria-labelledby="explorer-title" hidden>
+      <header class="screen-header">
+        <button class="btn btn-back" data-go="home">‹ Kembali</button>
+        <h2 id="explorer-title">Eksplorasi Laut</h2>
+        <span class="zone-badge">Zona Reef</span>
+      </header>
+
+      <div class="explorer-layout">
+        <div class="viewport-wrap">
+          <div id="viewport" class="viewport"
+               aria-label="Lingkungan bawah laut zona Reef. Klik ikan untuk melihat informasinya."></div>
+          <div id="viewport-msg" class="viewport-msg" hidden></div>
+          <p class="viewport-hint">Klik salah satu ikan untuk melihat informasinya.</p>
+        </div>
+
+        <!-- Panel informasi ikan: tersembunyi sampai ikan diklik -->
+        <aside id="info-panel" class="panel info-panel" aria-live="polite" aria-labelledby="info-name" hidden>
+          <div class="info-head">
+            <h3 id="info-name">Nama ikan</h3>
+            <button class="btn btn-close" id="btn-close-info" aria-label="Tutup panel informasi">✕</button>
+          </div>
+          <p class="info-latin" id="info-latin"></p>
+          <p class="info-desc" id="info-desc"></p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
