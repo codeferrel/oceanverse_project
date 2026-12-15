@@ -26,9 +26,24 @@ Suara suasana laut (ombak, gelembung) mulai setelah klik pertama.
 Animasi
 Ikan latar berenang (timing), gelembung naik (secondary action); layar muncul dengan fade-in (slow in).
 Lanjut ke
+
+MENU UTAMA
 Adegan 2 — Pilih Menu
 ![gambar2](gambarm2/md2.png)
+Layar
+Home (Menu Utama)
+Aksi pengguna
+Pengguna memilih salah satu cabang: (1) Jelajahi ekosistem laut, (2) Simulasi pencemaran, atau (3) Panduan.
+Tampilan
+Tombol yang diarahkan kursor menyala (hover). Tiga cabang ditandai A, B, C sesuai diagram alur.
+Audio
+Bunyi klik pendek saat tombol ditekan.
+Animasi
+Tombol sedikit naik saat hover; transisi layar fade-out → fade-in (slow in & slow out).
+Lanjut ke
+A → Adegan 3 · B → Adegan 6 · C → Adegan 8
 
+ALUR A · SIMULASI PENCEMARAN
 Adegan 3 — Simulasi Pencemaran
 ![gambar3](gambarm2/md3.png)
 Layar
@@ -42,8 +57,9 @@ Suasana laut tetap berjalan.
 Animasi
 Ikan di kedua panel berenang dengan lintasan melengkung (arcs).
 Lanjut ke
-
 Adegan 4
+
+ALUR A · SIMULASI PENCEMARAN
 Adegan 4 — Atur Tingkat Pencemaran
 ![gambar4](gambarm2/md4.png)
 Layar
@@ -57,8 +73,9 @@ Bunyi klik saat tombol ditekan.
 Animasi
 Belum ada perubahan pada laut sampai tombol ditekan.
 Lanjut ke
-
 Adegan 5
+
+ALUR A · SIMULASI PENCEMARAN
 Adegan 5 — Tampilkan Perbandingan Kondisi Laut
 ![gambar5](gambarm2/md5.png)
 Layar
@@ -73,6 +90,7 @@ Animasi
 Perubahan bertahap ±2 detik (slow in & slow out); sampah jatuh berayun (arcs); ikan melambat (timing).
 Lanjut ke
 
+ALUR B · PANDUAN
 Adegan 12 — Kembali ke Menu Utama?
 Adegan 6 — Panduan Aplikasi
 ![gambar6](gambarm2/md6.png)
@@ -87,8 +105,9 @@ Bunyi klik.
 Animasi
 Jendela panduan muncul dengan gerakan naik + fade-in.
 Lanjut ke
-
 Adegan 7
+
+ALUR B · PANDUAN
 Adegan 7 — Tampilkan Petunjuk Penggunaan
 ![gambar7](gambarm2/md7.png)
 Layar
@@ -102,8 +121,9 @@ Audio video intro (opsional diputar).
 Animasi
 Modal menutup dengan fade-out.
 Lanjut ke
-
 Adegan 12 — Kembali ke Menu Utama?
+
+ALUR C · EKSPLORASI ZONA LAUT
 Adegan 8 — Eksplorasi Zona Laut → Pilih Zona Laut
 ![gambar8](gambarm2/md8.png)
 Layar
@@ -119,9 +139,10 @@ Pergantian zona: fade-out → bangun ulang → fade-in.
 Lanjut ke
 Surface → 9a · Reef → 9b · Deep → 9c
 
+ALUR C · PILIH ZONA
 Adegan 9a — Surface (Permukaan)
 Layar
-![gambar9](gambarm2/md9.png)
+![gambar9a](gambarm2/md9.png)
 Ecosystem Explorer
 Aksi pengguna
 (1) Klik Permukaan.
@@ -134,3 +155,98 @@ Berkas cahaya bergoyang, gelembung naik (secondary action).
 Lanjut ke
 Adegan 10
 
+ALUR C · PILIH ZONA
+Adegan 9b — Reef (Terumbu)
+![gambar9b](gambarm2/md9b.png)
+Layar
+Ecosystem Explorer
+Aksi pengguna
+(1) Klik Terumbu.
+Tampilan
+Dasar pasir dengan karang warna-warni dan rumput laut. Biota: ikan badut, ikan kakatua, karang otak, bintang laut, anemon.
+Audio
+Suasana laut sedikit teredam.
+Animasi
+Rumput laut dan tentakel anemon bergoyang (secondary action).
+Lanjut ke
+Adegan 10
+
+ALUR C · PILIH ZONA
+Adegan 9c — Deep (Laut dalam)
+![gambar9c](gambarm2/md9c.png)
+Layar
+Ecosystem Explorer
+Aksi pengguna
+(1) Klik Laut dalam.
+Tampilan
+Gelap, partikel melayang, biota bercahaya. Biota: ikan sungut ganda, ubur-ubur atolla, cacing tabung raksasa.
+Audio
+Suara sangat teredam dan dalam.
+Animasi
+Umpan bercahaya berkedip, partikel turun perlahan.
+Lanjut ke
+Adegan 10
+
+ALUR C · EKSPLORASI ZONA LAUT
+Adegan 10 — Interaksi dengan Biota
+![gambar10](gambarm2/md10.png)
+Layar
+Ecosystem Explorer
+Aksi pengguna
+(1) Klik salah satu biota di area 3D (atau pilih dari daftar). Seret mouse untuk memutar, gulir untuk zoom.
+Tampilan
+Biota yang diklik diberi lingkaran sorotan; kamera mendekat ke biota tersebut.
+Audio
+Bunyi klik.
+Animasi
+Ikan condong sebelum berbelok (anticipation); berhenti perlahan (slow out); ekor masih mengayun (follow through); sorotan cahaya (staging).
+Lanjut ke
+Adegan 11
+
+ALUR C · EKSPLORASI ZONA LAUT
+Adegan 11 — Tampilkan Informasi Biota
+![gambar11](gambarm2/md11.png)
+Layar
+Ecosystem Explorer
+Aksi pengguna
+Pengguna membaca info biota, lalu (1) klik Putar audio.
+Tampilan
+Panel kanan: gambar biota, nama, nama latin, habitat, peran, dan teks narasi. Subtitle muncul di bawah area 3D.
+Audio
+Narasi suara Bahasa Indonesia, kalimat per kalimat, sinkron dengan subtitle.
+Animasi
+Panel info muncul dengan fade/geser halus.
+Lanjut ke
+Adegan 12 — Kembali ke Menu Utama?
+
+KEPUTUSAN
+Adegan 12 — Kembali ke Menu Utama?
+![gambar12](gambarm2/md12.png)
+Layar
+Layar mana pun (contoh: Explorer)
+Aksi pengguna
+(1) Klik ‹ Kembali atau tekan Esc.
+Tampilan
+Tombol Kembali di kiri atas selalu tersedia di setiap layar.
+Audio
+Narasi berhenti saat pindah layar.
+Animasi
+Transisi fade-out → fade-in.
+Lanjut ke
+Ya → Adegan 2 (Menu Utama) · Tidak → Adegan 13 (Keluar)
+
+SELESAI
+Adegan 13 — Keluar dari Aplikasi
+![gambar13](gambarm2/md13.png)
+Layar
+Home (Menu Utama)
+Aksi pengguna
+(1) Klik tombol Keluar.
+Tampilan
+Tombol Keluar disorot; jendela aplikasi tertutup.
+Audio
+Semua suara berhenti.
+Animasi
+—
+Lanjut ke
+Selesai
