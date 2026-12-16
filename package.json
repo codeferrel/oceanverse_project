@@ -1,0 +1,50 @@
+{
+  "name": "oceanverse",
+  "productName": "OceanVerse",
+  "version": "0.3.0-m3",
+  "description": "OceanVerse - Prototype Milestone 3: alur Eksplorasi Laut (zona Reef) dengan animasi ikan berenang yang dapat diklik.",
+  "main": "main.js",
+  "author": "Tim OceanVerse - S1 Informatika Universitas Ahmad Dahlan",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "postinstall": "node scripts/copy-vendor.js",
+    "vendor": "node scripts/copy-vendor.js",
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "web": "npx http-server src -p 8080 -c-1",
+    "check": "node scripts/check-syntax.js",
+    "audit:sec": "npm audit --omit=dev",
+    "dist": "electron-builder --win nsis portable"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "electron": "^37.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "id.ac.uad.oceanverse",
+    "productName": "OceanVerse",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
